@@ -14,7 +14,7 @@ int main()
     std::cout << "введите b=";
     std::cin >> *ptr;
     double q = a * b;
-    double p = a / b;
+    double p = a + b;
     std::cout << "произведение:" << q<<"\n";
     std::cout << "часное:" << p;
 }
