@@ -1,0 +1,64 @@
+#include <iostream>
+#include <string>
+
+class StringChecker {
+private:
+    std::string mainStr;
+    std::string startSub;
+    std::string endSub;
+
+    bool checkStartsWith() const {
+        if (startSub.size() > mainStr.size()) return false;
+        for (size_t i = 0; i < startSub.size(); ++i)
+            if (mainStr[i] != startSub[i]) return false;
+        return true;
+    }
+
+    bool checkEndsWith() const {
+        if (endSub.size() > mainStr.size()) return false;
+        size_t offset = mainStr.size() - endSub.size();
+        for (size_t i = 0; i < endSub.size(); ++i)
+            if (mainStr[offset + i] != endSub[i]) return false;
+        return true;
+    }
+
+public:
+    void setAll(const std::string& m, const std::string& s, const std::string& e) {
+        mainStr = m; startSub = s; endSub = e;
+    }
+
+    bool doesStartWith() const { return checkStartsWith(); }
+    bool doesEndWith() const { return checkEndsWith(); }
+
+    const std::string& getMain() const { return mainStr; }
+    const std::string& getStart() const { return startSub; }
+    const std::string& getEnd() const { return endSub; }
+};
+
+void readInput(StringChecker& sc) {
+    std::string a, b, c;
+    std::cout << "Введите основную строку: ";
+    std::getline(std::cin, a);
+    std::cout << "Введите подстроку для начала: ";
+    std::getline(std::cin, b);
+    std::cout << "Введите подстроку для конца: ";
+    std::getline(std::cin, c);
+    sc.setAll(a, b, c);
+}
+
+void printResults(const StringChecker& sc) {
+    std::cout << "\nРезультат:\n";
+    std::cout << (sc.doesStartWith() ? "Начинается с: " : "НЕ начинается с: ")
+        << "\"" << sc.getStart() << "\"\n";
+    std::cout << (sc.doesEndWith() ? "Заканчивается на: " : "НЕ заканчивается на: ")
+        << "\"" << sc.getEnd() << "\"\n";
+}
+
+int main()
+{
+    setlocale(0, "");
+    StringChecker checker;
+    readInput(checker);
+    printResults(checker);
+    return 0;
+}

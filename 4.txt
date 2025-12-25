@@ -1,0 +1,113 @@
+// я хз нуу.cpp : Этот файл содержит функцию "main". Здесь начинается и заканчивается выполнение программы.
+//
+
+#include <iostream>
+#include<windows.h>
+#include<string>
+#include<fstream>
+using namespace std;
+
+void setConsoleColor(const string& color) {
+    if (color == "red") {
+        system("color 4F"); 
+    }
+    else if (color == "blue") {
+        system("color 1F");
+    }
+    else if (color == "green") {
+        system("color 2F");
+    }
+    else if (color == "yellow") {
+        system("color 6F");
+    }
+    else if (color == "white") {
+        system("color 7F"); 
+    }
+    else if (color == "original") {
+        system("color 0F");
+    }
+}
+
+int main()
+{
+    setlocale(0, "");
+    int a[2][2];
+    int b[2][2];
+    int sum[2][2];
+
+    string color;
+
+    ifstream fin("settings.txt");
+
+    if (fin.is_open()) {
+
+        cout << "Введите матрицу А:\n";
+        for (int i = 0; i < 2; ++i) {
+            for (int j = 0; j < 2; ++j) {
+                cin >> a[i][j];
+            }
+        }
+        cout << "Введите матрицу B:\n";
+        for (int i = 0; i < 2; ++i) {
+            for (int j = 0; j < 2; ++j) {
+                cin >> b[i][j];
+            }
+        }
+        for (int i = 0; i < 2; ++i) {
+            for (int j = 0; j < 2; ++j) {
+                sum[i][j] = a[i][j] + b[i][j];
+            }
+        }
+        
+        
+        fin >> color;
+        fin.close();
+
+        cout << "\n Матрица суммы:\n";
+        for (int i = 0; i < 2; ++i) {
+            for (int j = 0; j < 2; ++j) {
+                cout << sum[i][j] << "\t";
+            }
+            cout << "\n";
+        }
+        setConsoleColor(color);
+
+        char choice;
+        cout << "\nХотите изменить настройки? (y/n): ";
+        cin >> choice;
+
+        if (choice == 'y' || choice == 'Y') {
+            cout << "Введите новый любимый цвет (red, blue, green, yellow, white): ";
+            cin >> color;
+
+            ofstream fout("settings.txt"); 
+            fout << color; 
+            fout.close();
+
+            cout << "Настройки обновлены!" << endl;
+        }
+    }
+    else {
+      
+        cout << "Введите любимый цвет (red, blue, green, yellow, white): ";
+        cin >> color;
+        
+
+        ofstream fout("settings.txt");
+        fout << color;
+        fout.close();
+
+        cout << "Настройки сохранены!" << endl;
+    }
+    return 0;
+}
+// Запуск программы: CTRL+F5 или меню "Отладка" > "Запуск без отладки"
+// Отладка программы: F5 или меню "Отладка" > "Запустить отладку"
+
+// Советы по началу работы 
+//   1. В окне обозревателя решений можно добавлять файлы и управлять ими.
+//   2. В окне Team Explorer можно подключиться к системе управления версиями.
+//   3. В окне "Выходные данные" можно просматривать выходные данные сборки и другие сообщения.
+//   4. В окне "Список ошибок" можно просматривать ошибки.
+//   5. Последовательно выберите пункты меню "Проект" > "Добавить новый элемент", чтобы создать файлы кода, или "Проект" > "Добавить существующий элемент", чтобы добавить в проект существующие файлы кода.
+//   6. Чтобы снова открыть этот проект позже, выберите пункты меню "Файл" > "Открыть" > "Проект" и выберите SLN-файл.
